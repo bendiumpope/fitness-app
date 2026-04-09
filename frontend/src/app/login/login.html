@@ -1,0 +1,52 @@
+<div class="auth-page">
+  <div class="auth-brand">
+    <span class="auth-brand__mark">SF</span>
+    <span class="auth-brand__text">Secure Fitness</span>
+  </div>
+
+  <div class="auth-card">
+    <header class="auth-card__header">
+      <h1 class="auth-card__title">Welcome back</h1>
+      <p class="auth-card__subtitle">Sign in to track workouts and health metrics.</p>
+    </header>
+
+    <form class="auth-form" (ngSubmit)="login()" #loginForm="ngForm">
+      <div class="form-field">
+        <label class="form-field__label" for="login-email">Email</label>
+        <input
+          id="login-email"
+          class="form-field__input"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="login-password">Password</label>
+        <input
+          id="login-password"
+          class="form-field__input"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="loading || loginForm.invalid">
+        {{ loading ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      New here?
+      <a routerLink="/register">Create an account</a>
+    </p>
+  </div>
+</div>

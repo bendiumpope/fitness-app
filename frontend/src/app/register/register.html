@@ -1,0 +1,66 @@
+<div class="auth-page">
+  <div class="auth-brand">
+    <span class="auth-brand__mark">SF</span>
+    <span class="auth-brand__text">Secure Fitness</span>
+  </div>
+
+  <div class="auth-card">
+    <header class="auth-card__header">
+      <h1 class="auth-card__title">Create your account</h1>
+      <p class="auth-card__subtitle">Join to log workouts and track your progress.</p>
+    </header>
+
+    <form class="auth-form" (ngSubmit)="register()" #registerForm="ngForm">
+      <div class="form-field">
+        <label class="form-field__label" for="register-name">Full name</label>
+        <input
+          id="register-name"
+          class="form-field__input"
+          name="name"
+          type="text"
+          [(ngModel)]="name"
+          placeholder="Alex Morgan"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="register-email">Email</label>
+        <input
+          id="register-email"
+          class="form-field__input"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="register-password">Password</label>
+        <input
+          id="register-password"
+          class="form-field__input"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Choose a secure password"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="loading || registerForm.invalid">
+        {{ loading ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Already have an account?
+      <a routerLink="/">Sign in</a>
+    </p>
+  </div>
+</div>

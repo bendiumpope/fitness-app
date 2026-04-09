@@ -1,0 +1,59 @@
+<div class="app-page">
+  <a class="link-back" routerLink="/dashboard">← Back to dashboard</a>
+
+  <div class="panel-card auth-card--wide">
+    <header class="panel-card__header">
+      <h1 class="panel-card__title">BMI calculator</h1>
+      <p class="panel-card__subtitle">
+        Enter your weight in kilograms and height in meters. We’ll compute your body mass index instantly.
+      </p>
+    </header>
+
+    <form class="app-form" (ngSubmit)="calculate()" #bmiForm="ngForm">
+      <div class="form-field form-field--inline">
+        <div class="form-field">
+          <label class="form-field__label" for="bmi-weight">Weight (kg)</label>
+          <input
+            id="bmi-weight"
+            class="form-field__input"
+            name="weight"
+            type="number"
+            inputmode="decimal"
+            step="0.1"
+            min="0.1"
+            [(ngModel)]="weight"
+            placeholder="e.g. 72.5"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="bmi-height">Height (m)</label>
+          <input
+            id="bmi-height"
+            class="form-field__input"
+            name="height"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0.1"
+            [(ngModel)]="height"
+            placeholder="e.g. 1.75"
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="bmiForm.invalid">
+        Calculate BMI
+      </button>
+    </form>
+
+    @if (result !== null) {
+      <div class="bmi-result">
+        <p class="bmi-result__label">Your BMI</p>
+        <p class="bmi-result__value">{{ result }}</p>
+        <p class="bmi-result__hint">{{ bmiCategory }}</p>
+      </div>
+    }
+  </div>
+</div>

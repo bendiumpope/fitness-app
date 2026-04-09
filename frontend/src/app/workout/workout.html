@@ -1,0 +1,111 @@
+<div class="app-page">
+  <a class="link-back" routerLink="/dashboard">← Back to dashboard</a>
+
+  <div class="panel-card">
+    <header class="panel-card__header">
+      <h1 class="panel-card__title">Log a workout</h1>
+      <p class="panel-card__subtitle">Record exercise, sets, and reps for today.</p>
+    </header>
+
+    <form class="app-form" (ngSubmit)="submit()" #workoutForm="ngForm">
+      <div class="form-field">
+        <label class="form-field__label" for="workout-exercise">Exercise</label>
+        <input
+          id="workout-exercise"
+          class="form-field__input"
+          name="exercise"
+          [(ngModel)]="exercise"
+          placeholder="e.g. Bench press"
+          required
+        />
+      </div>
+
+      <div class="form-field form-field--inline">
+        <div class="form-field">
+          <label class="form-field__label" for="workout-sets">Sets</label>
+          <input
+            id="workout-sets"
+            class="form-field__input"
+            name="sets"
+            type="number"
+            min="1"
+            [(ngModel)]="sets"
+            placeholder="3"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="workout-reps">Reps</label>
+          <input
+            id="workout-reps"
+            class="form-field__input"
+            name="reps"
+            type="number"
+            min="1"
+            [(ngModel)]="reps"
+            placeholder="10"
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="loading || workoutForm.invalid">
+        {{ loading ? 'Saving…' : 'Save workout' }}
+      </button>
+    </form>
+
+    <h2 class="workout-list__title">Recent workouts</h2>
+
+    @if (listLoading) {
+      <p class="workout-list__status">Loading your workouts…</p>
+    } @else if (listError) {
+      <p class="workout-list__status workout-list__status--error">{{ listError }}</p>
+    } @else {
+      <ul class="workout-list">
+        @for (w of workouts; track w.id ?? $index + '-' + w.date + w.exercise + w.sets + w.reps) {
+          <li class="workout-list__row">
+            <div class="workout-list__main">
+              <strong>{{ w.exercise }}</strong>
+              <span class="workout-meta"> {{ w.sets }}×{{ w.reps }} · {{ w.date }}</span>
+            </div>
+            @if (w.id != null) {
+              <button
+                type="button"
+                class="workout-delete-btn"
+                (click)="deleteWorkout(w)"
+                [disabled]="deletingId === w.id"
+                [attr.aria-busy]="deletingId === w.id"
+                [attr.aria-label]="deleteAriaLabel(w)"
+                title="Delete this workout"
+              >
+                @if (deletingId === w.id) {
+                  <span class="workout-delete-btn__spinner" aria-hidden="true"></span>
+                } @else {
+                  <svg
+                    class="workout-delete-btn__icon"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14zM10 11v6M14 11v6"
+                    />
+                  </svg>
+                }
+              </button>
+            }
+          </li>
+        } @empty {
+          <li class="workout-list__empty">No workouts logged yet.</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
